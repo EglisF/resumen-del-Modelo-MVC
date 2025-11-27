@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVC - Resumen y Ejemplo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #11998e;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #11998e;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #38ef7d;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        h4 {
+            color: #11998e;
+            margin: 15px 0 10px 0;
+            font-size: 1.1em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #555;
+            text-align: justify;
+        }
+
+        .caracteristicas, .usos, .ventajas, .componentes {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .caracteristicas p, .usos p, .ventajas p, .componentes p {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: #11998e;
+        }
+
+        .codigo {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .codigo .keyword {
+            color: #66d9ef;
+        }
+
+        .codigo .function {
+            color: #a6e22e;
+        }
+
+        .codigo .string {
+            color: #e6db74;
+        }
+
+        .codigo .comment {
+            color: #75715e;
+            font-style: italic;
+        }
+
+        .codigo .class {
+            color: #f92672;
+        }
+
+        .mvc-diagram {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .mvc-component {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mvc-component:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .mvc-model {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .mvc-view {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .mvc-controller {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .mvc-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .mvc-component h3 {
+            color: white;
+            margin: 15px 0;
+        }
+
+        .mvc-component p {
+            color: rgba(255,255,255,0.95);
+            text-align: center;
+        }
+
+        .flujo-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .flujo-box {
+            display: inline-block;
+            background: white;
+            border: 3px solid #11998e;
+            border-radius: 10px;
+            padding: 20px 30px;
+            margin: 10px;
+            font-weight: bold;
+            color: #11998e;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .flujo-arrow {
+            display: inline-block;
+            font-size: 2em;
+            color: #11998e;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .demo-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .demo-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .demo-box h3 {
+            color: #11998e;
+            margin-top: 0;
+        }
+
+        .code-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #11998e;
+        }
+
+        .code-section h4 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+            margin: 5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #11998e;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #38ef7d;
+            box-shadow: 0 0 0 3px rgba(56, 239, 125, 0.1);
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .task-item {
+            background: white;
+            border: 2px solid #11998e;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(17, 153, 142, 0.2);
+        }
+
+        .task-item.completed {
+            background: #d4edda;
+            border-color: #28a745;
+            opacity: 0.8;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #666;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-complete {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            padding: 8px 20px;
+            font-size: 0.9em;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            padding: 8px 20px;
+            font-size: 0.9em;
+        }
+
+        .ventajas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .ventaja-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #11998e;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .ventaja-card h4 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .elementos-list {
+            background: #d1ecf1;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #0dcaf0;
+            margin: 20px 0;
+        }
+
+        .elementos-list ul {
+            margin-left: 20px;
+        }
+
+        .elementos-list li {
+            margin: 10px 0;
+            color: #055160;
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .frameworks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .framework-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .mvc-diagram {
+                grid-template-columns: 1fr;
+            }
+            
+            .flujo-box {
+                display: block;
+                margin: 10px 0;
+            }
+            
+            .flujo-arrow {
+                display: block;
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏗️ MVC - Modelo Vista Controlador</h1>
+            <p>Patrón de Arquitectura de Software</p>
+        </header>
+
+        <div class="content">
+            <!-- RESUMEN -->
+            <section id="resumen">
+                <h2>¿Qué es el Modelo MVC?</h2>
+                <p>
+                    <strong>MVC (Model-View-Controller)</strong> es un patrón de arquitectura de software que 
+                    separa una aplicación en tres componentes principales: el Modelo, la Vista y el Controlador. 
+                    Este patrón fue creado para organizar mejor el código, facilitar el mantenimiento y promover 
+                    la reutilización de componentes.
+                </p>
+                <p>
+                    El objetivo principal de MVC es separar la lógica de negocio de la interfaz de usuario, 
+                    permitiendo que cada componente pueda ser desarrollado, probado y mantenido de forma 
+                    independiente. Este patrón es ampliamente utilizado en el desarrollo de aplicaciones web 
+                    y móviles modernas.
+                </p>
+            </section>
+
+            <!-- COMPONENTES MVC -->
+            <section id="componentes">
+                <h2>🧩 Los Tres Componentes de MVC</h2>
+                <div class="mvc-diagram">
+                    <div class="mvc-component mvc-model">
+                        <div class="mvc-icon">💾</div>
+                        <h3>MODELO (Model)</h3>
+                        <p>Representa los datos y la lógica de negocio de la aplicación.</p>
+                    </div>
+                    <div class="mvc-component mvc-view">
+                        <div class="mvc-icon">🖼️</div>
+                        <h3>VISTA (View)</h3>
+                        <p>Es la interfaz de usuario que muestra los datos al usuario.</p>
+                    </div>
+                    <div class="mvc-component mvc-controller">
+                        <div class="mvc-icon">🎮</div>
+                        <h3>CONTROLADOR (Controller)</h3>
+                        <p>Gestiona la comunicación entre el Modelo y la Vista.</p>
+                    </div>
+                </div>
+
+                <div class="componentes">
+                    <h3>📋 Descripción Detallada de Cada Componente</h3>
+                    
+                    <h4>💾 MODELO (Model)</h4>
+                    <p><strong>Responsabilidades:</strong></p>
+                    <ul style="margin-left: 20px; color: #555;">
+                        <li>Gestionar los datos de la aplicación</li>
+                        <li>Implementar la lógica de negocio</li>
+                        <li>Comunicarse con la base de datos</li>
+                        <li>Validar datos</li>
+                        <li>Notificar cambios a la Vista (en algunos casos)</li>
+                    </ul>
+                    <p><strong>Ejemplo:</strong> Clase Usuario que maneja operaciones CRUD (crear, leer, actualizar, eliminar)</p>
+
+                    <h4 style="margin-top: 20px;">🖼️ VISTA (View)</h4>
+                    <p><strong>Responsabilidades:</strong></p>
+                    <ul style="margin-left: 20px; color: #555;">
+                        <li>Presentar los datos al usuario</li>
+                        <li>Mostrar la interfaz de usuario (HTML, CSS, etc.)</li>
+                        <li>Recoger la entrada del usuario</li>
+                        <li>Enviar las acciones del usuario al Controlador</li>
+                        <li>Actualizarse cuando el Modelo cambia</li>
+                    </ul>
+                    <p><strong>Ejemplo:</strong> Página HTML que muestra una lista de tareas</p>
+
+                    <h4 style="margin-top: 20px;">🎮 CONTROLADOR (Controller)</h4>
+                    <p><strong>Responsabilidades:</strong></p>
+                    <ul style="margin-left: 20px; color: #555;">
+                        <li>Recibir las peticiones del usuario desde la Vista</li>
+                        <li>Procesar la entrada del usuario</li>
+                        <li>Llamar a los métodos apropiados del Modelo</li>
+                        <li>Seleccionar la Vista apropiada para mostrar</li>
+                        <li>Actuar como intermediario entre Modelo y Vista</li>
+                    </ul>
+                    <p><strong>Ejemplo:</strong> Clase que maneja la lógica cuando se crea una nueva tarea</p>
+                </div>
+            </section>
+
+            <!-- FLUJO DE TRABAJO -->
+            <section id="flujo">
+                <h2>🔄 Flujo de Trabajo en MVC</h2>
+                <div class="flujo-diagram">
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: #11998e;">¿Cómo interactúan los componentes?</h4>
+                    </div>
+                    <div class="flujo-box">1. Usuario interactúa<br>con la VISTA</div>
+                    <div class="flujo-arrow">→</div>
+                    <div class="flujo-box">2. VISTA envía acción<br>al CONTROLADOR</div>
+                    <div class="flujo-arrow">→</div>
+                    <div class="flujo-box">3. CONTROLADOR<br>procesa la petición</div>
+                    <div class="flujo-arrow">→</div>
+                    <div class="flujo-box">4. CONTROLADOR<br>actualiza el MODELO</div>
+                    <div class="flujo-arrow">→</div>
+                    <div class="flujo-box">5. MODELO actualiza<br>sus datos</div>
+                    <div class="flujo-arrow">→</div>
+                    <div class="flujo-box">6. VISTA se actualiza<br>con nuevos datos</div>
+                </div>
+                <p style="text-align: center; margin-top: 20px; color: #666;">
+                    <em>Este ciclo se repite cada vez que el usuario interactúa con la aplicación</em>
+                </p>
+            </section>
+
+            <!-- VENTAJAS -->
+            <section id="ventajas">
+                <h2>✨ Ventajas del Patrón MVC</h2>
+                <div class="ventajas-grid">
+                    <div class="ventaja-card">
+                        <h4>🔧 Separación de Responsabilidades</h4>
+                        <p>Cada componente tiene una función específica, haciendo el código más organizado y fácil de entender.</p>
+                    </div>
+                    <div class="ventaja-card">
+                        <h4>🔄 Reutilización de Código</h4>
+                        <p>Los Modelos pueden ser reutilizados en diferentes Vistas y aplicaciones.</p>
+                    </div>
+                    <div class="ventaja-card">
+                        <h4>👥 Desarrollo en Paralelo</h4>
+                        <p>Diferentes equipos pueden trabajar simultáneamente en el Modelo, Vista y Controlador.</p>
+                    </div>
+                    <div class="ventaja-card">
+                        <h4>🧪 Facilita las Pruebas</h4>
+                        <p>Cada componente puede ser probado de forma independiente (unit testing).</p>
+                    </div>
+                    <div class="ventaja-card">
+                        <h4>🛠️ Mantenimiento Simplificado</h4>
+                        <p>Los cambios en un componente no afectan necesariamente a los demás.</p>
+                    </div>
+                    <div class="ventaja-card">
+                        <h4>📱 Múltiples Vistas</h4>
+                        <p>Un mismo Modelo puede alimentar diferentes Vistas (web, móvil, API).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FRAMEWORKS QUE USAN MVC -->
+            <section id="frameworks">
+                <h2>🚀 Frameworks Populares que Usan MVC</h2>
+                <div class="elementos-list">
+                    <p>El patrón MVC es tan efectivo que ha sido adoptado por la mayoría de los frameworks modernos:</p>
+                </div>
+                <div class="frameworks">
+                    <div class="framework-tag">🟢 Laravel (PHP)</div>
+                    <div class="framework-tag">🔴 Ruby on Rails (Ruby)</div>
+                    <div class="framework-tag">🟣 ASP.NET MVC (C#)</div>
+                    <div class="framework-tag">🟠 Django (Python)</div>
+                    <div class="framework-tag">🔵 Spring MVC (Java)</div>
+                    <div class="framework-tag">🟡 Express.js (Node.js)</div>
+                    <div class="framework-tag">⚛️ Angular (TypeScript)</div>
+                    <div class="framework-tag">💚 Vue.js (JavaScript)</div>
+                </div>
+            </section>
+
+            <!-- EJEMPLO DE CÓDIGO -->
+            <section id="ejemplo-codigo">
+                <h2>💻 Ejemplo de Código MVC</h2>
+                <p>A continuación se muestra un ejemplo simple de cómo implementar MVC en JavaScript puro:</p>
+
+                <div class="code-section">
+                    <h4>💾 MODELO - Gestión de Tareas</h4>
+                    <div class="codigo">
+<span class="comment">// MODELO: Gestiona los datos y la lógica de negocio</span>
+<span class="keyword">class</span> <span class="class">TaskModel</span> {
+    <span class="function">constructor</span>() {
+        <span class="keyword">this</span>.tasks = [];
+        <span class="keyword">this</span>.nextId = <span class="number">1</span>;
+    }
+
+    <span class="comment">// Obtener todas las tareas</span>
+    <span class="function">getAllTasks</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>.tasks;
+    }
+
+    <span class="comment">// Agregar una nueva tarea</span>
+    <span class="function">addTask</span>(title) {
+        <span class="keyword">const</span> task = {
+            id: <span class="keyword">this</span>.nextId++,
+            title: title,
+            completed: <span class="keyword">false</span>
+        };
+        <span class="keyword">this</span>.tasks.<span class="function">push</span>(task);
+        <span class="keyword">return</span> task;
+    }
+
+    <span class="comment">// Marcar tarea como completada</span>
+    <span class="function">toggleTask</span>(id) {
+        <span class="keyword">const</span> task = <span class="keyword">this</span>.tasks.<span class="function">find</span>(t => t.id === id);
+        <span class="keyword">if</span> (task) {
+            task.completed = !task.completed;
+        }
+        <span class="keyword">return</span> task;
+    }
+
+    <span class="comment">// Eliminar una tarea</span>
+    <span class="function">deleteTask</span>(id) {
+        <span class="keyword">this</span>.tasks = <span class="keyword">this</span>.tasks.<span class="function">filter</span>(t => t.id !== id);
+    }
+}
+                    </div>
+                </div>
+
+                <div class="code-section">
+                    <h4>🖼️ VISTA - Interfaz de Usuario</h4>
+                    <div class="codigo">
+<span class="comment">// VISTA: Maneja la presentación y recolección de datos del usuario</span>
+<span class="keyword">class</span> <span class="class">TaskView</span> {
+    <span class="function">constructor</span>() {
+        <span class="keyword">this</span>.taskList = document.<span class="function">getElementById</span>(<span class="string">'taskList'</span>);
+        <span class="keyword">this</span>.taskInput = document.<span class="function">getElementById</span>(<span class="string">'taskInput'</span>);
+        <span class="keyword">this</span>.addButton = document.<span class="function">getElementById</span>(<span class="string">'addTaskBtn'</span>);
+    }
+
+    <span class="comment">// Mostrar todas las tareas</span>
+    <span class="function">displayTasks</span>(tasks) {
+        <span class="keyword">this</span>.taskList.innerHTML = <span class="string">''</span>;
+        
+        tasks.<span class="function">forEach</span>(task => {
+            <span class="keyword">const</span> li = document.<span class="function">createElement</span>(<span class="string">'li'</span>);
+            li.className = <span class="string">'task-item'</span> + (task.completed ? <span class="string">' completed'</span> : <span class="string">''</span>);
+            li.innerHTML = <span class="string">`
+                &lt;span class="task-text"&gt;${task.title}&lt;/span&gt;
+                &lt;div class="task-actions"&gt;
+                    &lt;button class="btn-complete" data-id="${task.id}"&gt;
+                        ${task.completed ? '↩️ Desmarcar' : '✓ Completar'}
+                    &lt;/button&gt;
+                    &lt;button class="btn-delete" data-id="${task.id}"&gt;
+                        🗑️ Eliminar
+                    &lt;/button&gt;
+                &lt;/div&gt;
+            `</span>;
+            <span class="keyword">this</span>.taskList.<span class="function">appendChild</span>(li);
+        });
+    }
+
+    <span class="comment">// Obtener el valor del input</span>
+    <span class="function">getTaskInput</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>.taskInput.value;
+    }
+
+    <span class="comment">// Limpiar el input</span>
+    <span class="function">clearInput</span>() {
+        <span class="keyword">this</span>.taskInput.value = <span class="string">''</span>;
+    }
+
+    <span class="comment">// Vincular evento de agregar tarea</span>
+    <span class="function">bindAddTask</span>(handler) {
+        <span class="keyword">this</span>.addButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, handler);
+    }
+
+    <span class="comment">// Vincular eventos de completar y eliminar</span>
+    <span class="function">bindTaskActions</span>(toggleHandler, deleteHandler) {
+        <span class="keyword">this</span>.taskList.<span class="function">addEventListener</span>(<span class="string">'click'</span>, e => {
+            <span class="keyword">if</span> (e.target.classList.<span class="function">contains</span>(<span class="string">'btn-complete'</span>)) {
+                <span class="keyword">const</span> id = <span class="function">parseInt</span>(e.target.dataset.id);
+                <span class="function">toggleHandler</span>(id);
+            }
+            <span class="keyword">if</span> (e.target.classList.<span class="function">contains</span>(<span class="string">'btn-delete'</span>)) {
+                <span class="keyword">const</span> id = <span class="function">parseInt</span>(e.target.dataset.id);
+                <span class="function">deleteHandler</span>(id);
+            }
+        });
+    }
+}
+                    </div>
+                </div>
+
+                <div class="code-section">
+                    <h4>🎮 CONTROLADOR - Lógica de Control</h4>
+                    <div class="codigo">
+<span class="comment">// CONTROLADOR: Coordina el Modelo y la Vista</span>
+<span class="keyword">class</span> <span class="class">TaskController</span> {
+    <span class="function">constructor</span>(model, view) {
+        <span class="keyword">this</span>.model = model;
+        <span class="keyword">this</span>.view = view;
+
+        <span class="comment">// Vincular eventos de la vista con métodos del controlador</span>
+        <span class="keyword">this</span>.view.<span class="function">bindAddTask</span>(<span class="keyword">this</span>.<span class="function">handleAddTask</span>.<span class="function">bind</span>(<span class="keyword">this</span>));
+        <span class="keyword">this</span>.view.<span class="function">bindTaskActions</span>(
+            <span class="keyword">this</span>.<span class="function">handleToggleTask</span>.<span class="function">bind</span>(<span class="keyword">this</span>),
+            <span class="keyword">this</span>.<span class="function">handleDeleteTask</span>.<span class="function">bind</span>(<span class="keyword">this</span>)
+        );
+
+        <span class="comment">// Mostrar tareas iniciales</span>
+        <span class="keyword">this</span>.<span class="function">updateView</span>();
+    }
+
+    <span class="comment">// Actualizar la vista con datos del modelo</span>
+    <span class="function">updateView</span>() {
+        <span class="keyword">const</span> tasks = <span class="keyword">this</span>.model.<span class="function">getAllTasks</span>();
+        <span class="keyword">this</span>.view.<span class="function">displayTasks</span>(tasks);
+    }
+
+    <span class="comment">// Manejar la adición de una tarea</span>
+    <span class="function">handleAddTask</span>() {
+        <span class="keyword">const</span> title = <span class="keyword">this</span>.view.<span class="function">getTaskInput</span>();
+        
+        <span class="keyword">if</span> (title.trim() !== <span class="string">''</span>) {
+            <span class="keyword">this</span>.model.<span class="function">addTask</span>(title);
+            <span class="keyword">this</span>.view.<span class="function">clearInput</span>();
+            <span class="keyword">this</span>.<span class="function">updateView</span>();
+        }
+    }
+
+    <span class="comment">// Manejar marcar/desmarcar tarea</span>
+    <span class="function">handleToggleTask</span>(id) {
+        <span class="keyword">this</span>.model.<span class="function">toggleTask</span>(id);
+        <span class="keyword">this</span>.<span class="function">updateView</span>();
+    }
+
+    <span class="comment">// Manejar eliminación de tarea</span>
+    <span class="function">handleDeleteTask</span>(id) {
+        <span class="keyword">this</span>.model.<span class="function">deleteTask</span>(id);
+        <span class="keyword">this</span>.<span class="function">updateView</span>();
+    }
+}
+
+<span class="comment">// Inicializar la aplicación MVC</span>
+<span class="keyword">const</span> app = <span class="keyword">new</span> <span class="class">TaskController</span>(
+    <span class="keyword">new</span> <span class="class">TaskModel</span>(),
+    <span class="keyword">new</span> <span class="class">TaskView</span>()
+);
+                    </div>
+                </div>
+            </section>
+
+            <!-- DEMO FUNCIONAL -->
+            <section id="demo">
+                <h2>🎮 Aplicación de Tareas - Demo MVC Funcional</h2>
+                <div class="demo-section">
+                    <div class="demo-box">
+                        <h3>✅ Gestor de Tareas con Patrón MVC</h3>
+                        <p>Esta aplicación implementa el patrón MVC completo. Cada acción que realizas pasa por el flujo: Vista → Controlador → Modelo → Vista</p>
+                        
+                        <div style="margin: 20px 0;">
+                            <input type="text" id="taskInput" placeholder="Escribe una nueva tarea...">
+                            <button id="addTaskBtn">➕ Agregar Tarea</button>
+                        </div>
+
+                        <ul id="taskList" class="task-list"></ul>
+
+                        <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                            <h4 style="margin: 0 0 10px 0; color: #11998e;">📊 Cómo funciona esta demo:</h4>
+                            <ul style="margin-left: 20px; color: #666;">
+                                <li><strong>Modelo:</strong> Almacena las tareas en memoria (array de objetos)</li>
+                                <li><strong>Vista:</strong> Muestra las tareas y captura las acciones del usuario</li>
+                                <li><strong>Controlador:</strong> Coordina las operaciones entre el Modelo y la Vista</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONCLUSIÓN -->
+            <section id="conclusion">
+                <h2>✅ Conclusión</h2>
+                <p>
+                    El patrón <strong>MVC (Modelo-Vista-Controlador)</strong> es una de las arquitecturas más 
+                    importantes en el desarrollo de software moderno. Su principal beneficio es la 
+                    <strong>separación de responsabilidades</strong>, lo que hace que el código sea más organizado, 
+                    mantenible y escalable.
+                </p>
+                <div class="elementos-list">
+                    <h4>🎯 Puntos Clave para Recordar:</h4>
+                    <ul>
+                        <li><strong>Modelo:</strong> Gestiona los datos y la lógica de negocio</li>
+                        <li><strong>Vista:</strong> Se encarga de la presentación y la interfaz de usuario</li>
+                        <li><strong>Controlador:</strong> Actúa como intermediario entre el Modelo y la Vista</li>
+                        <li>Facilita el trabajo en equipo al permitir desarrollo en paralelo</li>
+                        <li>Hace el código más testeable y mantenible</li>
+                        <li>Es la base de muchos frameworks web modernos</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 20px;">
+                    Aunque existen variaciones y evoluciones del patrón MVC (como MVVM, MVP, etc.), 
+                    entender MVC es fundamental para cualquier desarrollador de aplicaciones web o móviles.
+                </p>
+            </section>
+        </div>
+
+        <footer>
+            <p>© 2025 - Ejemplo educativo del Patrón MVC | Desarrollo por Eglis</p>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================
+        // IMPLEMENTACIÓN COMPLETA DEL PATRÓN MVC
+        // ============================================
+
+        // MODELO: Gestiona los datos y la lógica de negocio
+        class TaskModel {
+            constructor() {
+                this.tasks = [];
+                this.nextId = 1;
+            }
+
+            getAllTasks() {
+                return this.tasks;
+            }
+
+            addTask(title) {
+                const task = {
+                    id: this.nextId++,
+                    title: title,
+                    completed: false,
+                    createdAt: new Date().toLocaleString()
+                };
+                this.tasks.push(task);
+                return task;
+            }
+
+            toggleTask(id) {
+                const task = this.tasks.find(t => t.id === id);
+                if (task) {
+                    task.completed = !task.completed;
+                }
+                return task;
+            }
+
+            deleteTask(id) {
+                this.tasks = this.tasks.filter(t => t.id !== id);
+            }
+        }
+
+        // VISTA: Maneja la presentación y recolección de datos del usuario
+        class TaskView {
+            constructor() {
+                this.taskList = document.getElementById('taskList');
+                this.taskInput = document.getElementById('taskInput');
+                this.addButton = document.getElementById('addTaskBtn');
+            }
+
+            displayTasks(tasks) {
+                this.taskList.innerHTML = '';
+                
+                if (tasks.length === 0) {
+                    this.taskList.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No hay tareas. ¡Agrega una nueva!</p>';
+                    return;
+                }
+
+                tasks.forEach(task => {
+                    const li = document.createElement('li');
+                    li.className = 'task-item' + (task.completed ? ' completed' : '');
+                    li.innerHTML = `
+                        <span class="task-text">${task.title}</span>
+                        <div class="task-actions">
+                            <button class="btn-complete" data-id="${task.id}">
+                                ${task.completed ? '↩️ Desmarcar' : '✓ Completar'}
+                            </button>
+                            <button class="btn-delete" data-id="${task.id}">
+                                🗑️ Eliminar
+                            </button>
+                        </div>
+                    `;
+                    this.taskList.appendChild(li);
+                });
+            }
+
+            getTaskInput() {
+                return this.taskInput.value;
+            }
+
+            clearInput() {
+                this.taskInput.value = '';
+            }
+
+            bindAddTask(handler) {
+                this.addButton.addEventListener('click', handler);
+                this.taskInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        handler();
+                    }
+                });
+            }
+
+            bindTaskActions(toggleHandler, deleteHandler) {
+                this.taskList.addEventListener('click', e => {
+                    if (e.target.classList.contains('btn-complete') || e.target.parentElement.classList.contains('btn-complete')) {
+                        const button = e.target.classList.contains('btn-complete') ? e.target : e.target.parentElement;
+                        const id = parseInt(button.dataset.id);
+                        toggleHandler(id);
+                    }
+                    if (e.target.classList.contains('btn-delete') || e.target.parentElement.classList.contains('btn-delete')) {
+                        const button = e.target.classList.contains('btn-delete') ? e.target : e.target.parentElement;
+                        const id = parseInt(button.dataset.id);
+                        deleteHandler(id);
+                    }
+                });
+            }
+        }
+
+        // CONTROLADOR: Coordina el Modelo y la Vista
+        class TaskController {
+            constructor(model, view) {
+                this.model = model;
+                this.view = view;
+
+                // Vincular eventos de la vista con métodos del controlador
+                this.view.bindAddTask(this.handleAddTask.bind(this));
+                this.view.bindTaskActions(
+                    this.handleToggleTask.bind(this),
+                    this.handleDeleteTask.bind(this)
+                );
+
+                // Agregar algunas tareas de ejemplo
+                this.model.addTask('Estudiar el patrón MVC');
+                this.model.addTask('Practicar con ejemplos');
+                this.model.addTask('Implementar MVC en un proyecto');
+
+                // Mostrar tareas iniciales
+                this.updateView();
+            }
+
+            updateView() {
+                const tasks = this.model.getAllTasks();
+                this.view.displayTasks(tasks);
+            }
+
+            handleAddTask() {
+                const title = this.view.getTaskInput();
+                
+                if (title.trim() !== '') {
+                    this.model.addTask(title);
+                    this.view.clearInput();
+                    this.updateView();
+                } else {
+                    alert('Por favor escribe una tarea');
+                }
+            }
+
+            handleToggleTask(id) {
+                this.model.toggleTask(id);
+                this.updateView();
+            }
+
+            handleDeleteTask(id) {
+                if (confirm('¿Estás seguro de que quieres eliminar esta tarea?')) {
+                    this.model.deleteTask(id);
+                    this.updateView();
+                }
+            }
+        }
+
+        // Inicializar la aplicación MVC cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            const app = new TaskController(
+                new TaskModel(),
+                new TaskView()
+            );
+        });
+    </script>
+</body>
+</html>
